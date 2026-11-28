@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FlowDiagram from '../components/FlowDiagram.astro';
 import VoiceTimeline from '../components/VoiceTimeline.astro';
-import { LINKS, notes, heroFlow, platformFlow, ragFlow } from '../data/site';
+import { LINKS, notes, heroFlow, platformFlow, ragFlow, outbound } from '../data/site';
 import '../styles/global.css';
 
 const personJsonLd = {
@@ -12,6 +12,8 @@ const personJsonLd = {
   '@type': 'Person',
   name: 'Aakash Patel',
   jobTitle: 'Senior Data Engineer',
+  description:
+    'Senior Data Engineer based in Calgary, Canada. Building reliable data systems, sharing technical knowledge and helping professionals navigate their careers.',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Calgary',
@@ -29,13 +31,40 @@ const voiceSteps = [
   { title: 'speech synthesis' },
   { title: 'audio response' },
 ];
+
+const topics = [
+  {
+    title: 'Breaking into Data & Tech',
+    desc: 'Exploring career paths, identifying relevant skills and understanding where to start.',
+  },
+  {
+    title: 'Career Transitions',
+    desc: 'Navigating career changes, identifying transferable skills and figuring out your next professional move.',
+  },
+  {
+    title: 'Networking & Job Search',
+    desc: 'Building meaningful professional relationships, improving outreach and exploring different job search strategies.',
+  },
+  {
+    title: 'Technical & Professional Growth',
+    desc: 'Identifying skill gaps, building practical projects and developing confidence in your abilities.',
+  },
+  {
+    title: 'Interview Preparation',
+    desc: 'Sharing experiences and perspectives on technical interviews, communicating your experience and presenting yourself effectively.',
+  },
+  {
+    title: 'General Career Conversations',
+    desc: 'Sometimes, having a conversation with someone who has been through similar experiences can help bring clarity.',
+  },
+];
 ---
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <Head
-      title="Aakash Patel — Senior Data Engineer"
-      description="I build data systems that have to be right — data platforms and production AI where correctness, latency, reliability and cost are the engineering problem."
+      title="Aakash Patel | Senior Data Engineer & Career Mentor"
+      description="Senior Data Engineer based in Calgary, Canada. Building reliable data systems, sharing technical knowledge and helping professionals navigate their careers. Let's connect."
       path="/"
     />
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
@@ -49,17 +78,41 @@ const voiceSteps = [
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="wrap hero-grid">
           <div class="hero-copy">
-            <p class="hero-meta">Senior Data Engineer · Calgary</p>
-            <h1 id="hero-title">I build data systems that have to be right.</h1>
-            <p class="hero-sub">I design and operate data platforms and production AI systems where correctness, latency, reliability and cost are part of the engineering problem.</p>
+            <p class="hero-meta">Senior Data Engineer · Career Mentor</p>
+            <h1 id="hero-title"><span class="hero-line">Building better data systems.</span> <span class="hero-line">Helping people build better careers.</span></h1>
+            <p class="hero-sub">I'm a Senior Data Engineer passionate about solving complex problems through data and technology. Beyond engineering, I enjoy sharing what I've learned, connecting with people and helping professionals navigate their careers with greater clarity and confidence.</p>
             <p class="hero-career">Cuesta Partners · previously Citi and Avenue Living</p>
-            <div class="hero-links">
-              <a class="tlink tlink--down" href="#work">View selected work <span class="arr" aria-hidden="true">↓</span></a>
-              <a class="tlink" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+            <div class="hero-cta">
+              <a class="btn-primary" href={outbound(LINKS.calendly)} target="_blank" rel="noopener">Let's Connect <span aria-hidden="true">↗</span></a>
+              <a class="btn-secondary" href="#work">Explore My Work <span class="arr" aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div class="hero-visual">
             <FlowDiagram items={heroFlow} label="How I think about a data system" compact />
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BUILD. SHARE. GROW. ============ -->
+      <section class="section pillars-section" id="pillars" aria-labelledby="pillars-title">
+        <div class="wrap">
+          <h2 class="section-title" id="pillars-title">Build. Share. Grow.</h2>
+          <div class="pillars">
+            <article class="pillar">
+              <svg class="pillar-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 8l-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /><path d="m3 18 9 5 9-5" /></svg>
+              <h3>Build</h3>
+              <p>Designing reliable data platforms, scalable pipelines and intelligent systems that solve real-world business problems.</p>
+            </article>
+            <article class="pillar">
+              <svg class="pillar-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.7 6.8-4" /><path d="m8.6 13.3 6.8 4" /></svg>
+              <h3>Share</h3>
+              <p>Sharing practical knowledge, technical insights and lessons learned throughout my professional journey.</p>
+            </article>
+            <article class="pillar">
+              <svg class="pillar-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></svg>
+              <h3>Grow</h3>
+              <p>Helping students, aspiring data professionals and experienced professionals navigate career challenges, build confidence and make informed decisions.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -114,28 +167,6 @@ const voiceSteps = [
         </div>
       </section>
 
-      <!-- ============ ENGINEERING NOTES ============ -->
-      <section class="section notes-section" id="notes" aria-labelledby="notes-title">
-        <div class="wrap">
-          <h2 class="section-title" id="notes-title">Engineering Notes</h2>
-          <div>
-            {notes.slice(0, 3).map((note) => (
-              <a class="note-row" href={note.url} target="_blank" rel="noopener">
-                <span class="note-num">{note.index}</span>
-                <span>
-                  <span class="note-title">{note.title}</span>
-                  <span class="note-meta" style="display:block;margin-top:0.5rem">{note.category} · {note.date}</span>
-                </span>
-                <span class="note-arrow" aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </div>
-          <p class="notes-more">
-            <a class="tlink" href="/notes">View all notes <span class="arr" aria-hidden="true">→</span></a>
-          </p>
-        </div>
-      </section>
-
       <!-- ============ EXPERIENCE ============ -->
       <section class="section" id="experience" aria-labelledby="xp-title">
         <div class="wrap">
@@ -170,25 +201,90 @@ const voiceSteps = [
         </div>
       </section>
 
+      <!-- ============ CAREER & GROWTH ============ -->
+      <section class="section career-section" id="career-growth" aria-labelledby="career-title">
+        <div class="wrap">
+          <p class="kicker"><span class="n">Career</span> · Growth</p>
+          <h2 class="section-title section-title--wide" id="career-title">Careers aren't built overnight. But the right conversations can make a difference.</h2>
+          <div class="career-lede">
+            <p>Throughout my career, I've experienced the challenges of navigating the job market, developing technical skills, preparing for interviews and figuring out the next step.</p>
+            <p>I've learned that career growth is about more than technical knowledge. It's also about building meaningful relationships, communicating effectively, staying consistent and being prepared when opportunities arise.</p>
+            <p>I enjoy sharing these experiences with others who are navigating similar challenges.</p>
+          </div>
+          <h3 class="career-topics-title">Things we can talk about</h3>
+          <div class="topics">
+            {topics.map((topic, i) => (
+              <article class="topic">
+                <p class="topic-num">0{i + 1}</p>
+                <h4>{topic.title}</h4>
+                <p>{topic.desc}</p>
+              </article>
+            ))}
+          </div>
+          <div class="booking-panel">
+            <h3>Let's have a conversation.</h3>
+            <p>Whether you're navigating a career transition, exploring opportunities in data and technology, struggling with your job search or simply looking to exchange ideas, I'd be happy to connect.</p>
+            <p>Let's spend 20 minutes talking about your experiences, challenges and what might help you move forward.</p>
+            <ul class="booking-facts">
+              <li>20-minute conversation</li>
+              <li>Completely free</li>
+              <li>Virtual meeting through Google Meet</li>
+              <li>No commitment or obligation</li>
+            </ul>
+            <a class="btn-primary" href={outbound(LINKS.calendly)} target="_blank" rel="noopener">Book a Free Chat <span aria-hidden="true">↗</span></a>
+            <p class="booking-alt">Can't find a time that works for you? Feel free to reach out to me on <a href={outbound(LINKS.linkedin)} target="_blank" rel="noopener">LinkedIn</a>, and we can figure something out.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ ABOUT ============ -->
       <section class="section" id="about" aria-labelledby="about-title">
         <div class="wrap about-grid">
           <div class="about-copy">
             <h2 class="section-title" id="about-title">About</h2>
             <p>I care about the parts of engineering that only become visible once people depend on a system: reconciliation, failure recovery, schema changes, observability, latency and cost. I work across data platforms and production AI, with an emphasis on systems that remain understandable and reliable after they ship.</p>
+            <p>My professional journey has taught me that growth rarely follows a straight line. It comes from curiosity, experimentation, meaningful conversations, failures and a willingness to keep learning.</p>
+            <p>Beyond my day-to-day engineering work, I enjoy exploring technology, sharing my experiences and connecting with people who are working toward their own professional goals. I believe knowledge becomes more valuable when it is shared, and even a small conversation can sometimes make a meaningful difference in someone's journey.</p>
+            <p>That is what Aakash Builds is about: building technology, sharing knowledge and growing together.</p>
             <p class="about-personal">Based in Calgary. Currently at Cuesta Partners; previously Citi and Avenue Living.</p>
           </div>
+        </div>
+      </section>
+
+      <!-- ============ INSIGHTS ============ -->
+      <section class="section notes-section" id="notes" aria-labelledby="notes-title">
+        <div class="wrap">
+          <h2 class="section-title" id="notes-title">Insights</h2>
+          <p class="notes-intro">Short notes on data engineering, AI and career growth. New ones land on LinkedIn first.</p>
+          <div>
+            {notes.slice(0, 3).map((note) => (
+              <a class="note-row" href={outbound(note.url)} target="_blank" rel="noopener">
+                <span class="note-num">{note.index}</span>
+                <span>
+                  <span class="note-title">{note.title}</span>
+                  <span class="note-meta" style="display:block;margin-top:0.5rem">{note.category} · {note.date}</span>
+                </span>
+                <span class="note-arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+          <p class="notes-more">
+            <a class="tlink" href="/notes">View all insights <span class="arr" aria-hidden="true">→</span></a>
+            <a class="tlink notes-follow" href={outbound(LINKS.linkedin)} target="_blank" rel="noopener">Follow on LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+          </p>
         </div>
       </section>
 
       <!-- ============ CONTACT (dark) ============ -->
       <section class="section contact--dark" aria-labelledby="contact-title">
         <div class="wrap">
-          <h2 class="contact-title" id="contact-title">Have a hard data problem?</h2>
+          <h2 class="contact-title" id="contact-title">Good things often start with a conversation.</h2>
+          <p class="contact-sub">Whether it's about technology, career growth, collaboration or exchanging ideas, feel free to reach out.</p>
           <p><a class="tlink contact-email" href={'mailto:' + LINKS.email}>{LINKS.email} <span class="arr" aria-hidden="true">↗</span></a></p>
           <div class="contact-rows">
-            <a class="tlink" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="tlink" href={outbound(LINKS.linkedin)} target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
             <a class="tlink" href={LINKS.github} target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="tlink" href={outbound(LINKS.calendly)} target="_blank" rel="noopener">Book a Free Chat <span class="arr" aria-hidden="true">↗</span></a>
             <span>Calgary, Canada</span>
           </div>
         </div>

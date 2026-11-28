@@ -1,5 +1,5 @@
 ---
-import { LINKS } from '../data/site';
+import { LINKS, outbound } from '../data/site';
 interface Props {
   base?: string;
 }
@@ -9,12 +9,15 @@ const { base = '' } = Astro.props;
   <div class="wrap header-inner">
     <a class="brand" href={base + '#top'} aria-label="Aakash Patel — back to top">Aakash Patel</a>
     <nav class="site-nav" aria-label="Primary">
-      <a href={base + '#work'}>Work</a>
-      <a href={base + '#notes'}>Notes</a>
+      <a href={base + '#top'}>Home</a>
       <a href={base + '#about'}>About</a>
+      <a href={base + '#experience'}>Experience</a>
+      <a href={base + '#work'}>Projects</a>
+      <a href={base + '#notes'}>Insights</a>
+      <a href={base + '#career-growth'}>Career &amp; Growth</a>
     </nav>
     <div class="header-ext">
-      <a class="tlink" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+      <a class="btn-primary btn-primary--sm" href={outbound(LINKS.calendly)} target="_blank" rel="noopener">Let's Connect <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </header>

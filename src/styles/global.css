@@ -55,6 +55,26 @@ a { color: inherit; }
 .skip-link:focus { top: 0.75rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
+/* ---------- buttons ---------- */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  background: var(--accent); color: #fff; text-decoration: none; font-weight: 500;
+  font-size: 0.9375rem; padding: 0.8rem 1.4rem; border-radius: 3px;
+  transition: background 0.15s ease; white-space: nowrap;
+}
+.btn-primary:hover { background: #2547BD; color: #fff; }
+.btn-primary--sm { padding: 0.6rem 1.05rem; font-size: 0.875rem; }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  border: 1px solid var(--border); background: transparent; color: var(--ink);
+  text-decoration: none; font-weight: 500; font-size: 0.9375rem;
+  padding: 0.8rem 1.4rem; border-radius: 3px;
+  transition: border-color 0.15s ease, color 0.15s ease; white-space: nowrap;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+.btn-secondary .arr { display: inline-block; transition: transform 0.18s ease; }
+.btn-secondary:hover .arr { transform: translateY(3px); }
+
 /* ---------- text links (no default underline) ---------- */
 .tlink {
   display: inline-flex; align-items: center; gap: 0.4em;
@@ -87,10 +107,10 @@ a { color: inherit; }
   height: 68px; gap: 1rem;
 }
 .brand { font-family: var(--display); font-weight: 600; font-size: 1.0625rem; letter-spacing: -0.01em; text-decoration: none; }
-.site-nav { display: flex; gap: 2rem; }
-.site-nav a { text-decoration: none; font-size: 0.9375rem; font-weight: 500; padding: 0.75rem 0.25rem; transition: color 0.15s ease; }
+.site-nav { display: flex; gap: 1.75rem; }
+.site-nav a { text-decoration: none; font-size: 0.9375rem; font-weight: 500; padding: 0.75rem 0.25rem; transition: color 0.15s ease; white-space: nowrap; }
 .site-nav a:hover { color: var(--accent); }
-.header-ext .tlink { font-size: 0.9375rem; padding: 0.75rem 0.25rem; }
+.header-ext { display: flex; align-items: center; margin-left: 0.5rem; }
 
 /* ---------- sections ---------- */
 .section { padding-block: clamp(4.5rem, 9vw, 8rem); }
@@ -111,11 +131,12 @@ a { color: inherit; }
 }
 .hero h1 {
   font-size: clamp(2.9rem, 6.2vw, 4.75rem);
-  margin-bottom: 1.75rem; max-width: 12ch;
+  margin-bottom: 1.75rem; max-width: 17ch;
 }
+.hero-line { display: block; }
 .hero-sub { font-size: 1.125rem; color: var(--secondary); max-width: 34rem; margin-bottom: 1.5rem; }
 .hero-career { font-size: 0.9375rem; font-weight: 500; margin-bottom: 2.25rem; }
-.hero-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
 .hero-fig { margin: 0; }
 .hero-cap { font-family: var(--mono); font-size: 0.72rem; color: var(--secondary); margin-top: 0.9rem; line-height: 1.7; }
 
@@ -258,9 +279,45 @@ a { color: inherit; }
 .about-copy p + p { margin-top: 1.4rem; }
 .about-personal { margin-top: 2.5rem; color: var(--secondary); font-size: 1rem; }
 
+/* ---------- build. share. grow. ---------- */
+.pillars-section { padding-top: clamp(3rem, 6vw, 5rem); }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.pillar { border: 1px solid var(--border); border-radius: 3px; padding: 2rem 1.75rem; }
+.pillar-icon { color: var(--accent); margin-bottom: 1.25rem; }
+.pillar h3 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.pillar p { color: var(--secondary); font-size: 1rem; margin-bottom: 0; }
+
+/* ---------- career & growth ---------- */
+.career-section { background: var(--surface); }
+.section-title--wide { max-width: 22ch; }
+.career-lede { max-width: 44rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.career-lede p { font-size: 1.125rem; color: var(--secondary); }
+.career-topics-title { font-size: 1.25rem; margin-bottom: 1.5rem; }
+.topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+.topic { border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+.topic-num { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); margin-bottom: 0.75rem; }
+.topic h4 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+.topic p { color: var(--secondary); font-size: 0.98rem; margin-bottom: 0; }
+
+/* ---------- booking panel ---------- */
+.booking-panel { border: 1px solid var(--border); border-radius: 3px; background: var(--bg); padding: clamp(2rem, 4vw, 3rem); max-width: 52rem; }
+.booking-panel h3 { font-size: clamp(1.75rem, 3.4vw, 2.25rem); margin-bottom: 1rem; }
+.booking-panel > p { color: var(--secondary); max-width: 40rem; }
+.booking-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 1.75rem 0 2rem; }
+.booking-facts li { font-family: var(--mono); font-size: 0.8rem; color: var(--ink); }
+.booking-facts li::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--accent); margin-right: 0.6rem; }
+.booking-alt { margin-top: 1.5rem; font-size: 0.95rem; }
+.booking-alt a { color: var(--accent); text-decoration: none; }
+.booking-alt a:hover { text-decoration: underline; }
+
+/* ---------- insights intro ---------- */
+.notes-intro { color: var(--secondary); max-width: 36rem; margin-bottom: 2.5rem; }
+.notes-more { display: flex; gap: 2rem; flex-wrap: wrap; }
+
 /* ---------- contact (dark) ---------- */
 .contact--dark { background: var(--dark); color: var(--dark-text); }
 .contact--dark .contact-title { color: var(--dark-text); font-size: clamp(2.5rem, 5.5vw, 4rem); max-width: 14ch; margin-bottom: 2.5rem; }
+.contact-sub { color: var(--dark-secondary); max-width: 36rem; font-size: 1.0625rem; margin-bottom: 2.25rem; }
 .contact-email { font-family: var(--display); font-weight: 550; font-size: clamp(1.25rem, 2.6vw, 1.75rem); letter-spacing: -0.01em; }
 .contact--dark .tlink { color: var(--dark-text); }
 .contact--dark .tlink:hover { color: #8FA2F5; }
@@ -269,6 +326,11 @@ a { color: inherit; }
 
 /* ---------- footer ---------- */
 .site-footer { padding-block: 2.25rem; }
+.footer-tagline {
+  font-family: var(--display); font-weight: 550; letter-spacing: -0.015em;
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem); color: var(--ink);
+  padding-top: 0.5rem; margin-bottom: 1.75rem;
+}
 .footer-inner {
   display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
   font-family: var(--mono); font-size: 0.75rem; color: var(--secondary); letter-spacing: 0.03em;
@@ -323,6 +385,16 @@ a { color: inherit; }
   .work-diagram { grid-column: 1 / span 12; }
   .pullquote { grid-column: 1 / span 12; }
   .sidenote { grid-column: 1 / span 7; border-left: none; border-top: 2px solid var(--border); padding-left: 0; padding-top: 1rem; }
+  .site-nav { gap: 1.25rem; }
+  .site-nav a { font-size: 0.875rem; }
+  .topics { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  /* header becomes two calm rows so six nav items + CTA fit */
+  .header-inner { flex-wrap: wrap; height: auto; padding-block: 0.9rem; row-gap: 0.35rem; }
+  .site-nav { order: 3; flex-basis: 100%; gap: 1.25rem; flex-wrap: wrap; }
+  .site-nav a { padding: 0.6rem 0.25rem; }
 }
 
 @media (max-width: 820px) {
@@ -347,16 +419,17 @@ a { color: inherit; }
   .metric-callouts { grid-template-columns: 1fr; gap: 1.5rem; }
   .flow > li { grid-template-columns: 1fr; }
   .flow-note { white-space: normal; }
+  .pillars { grid-template-columns: 1fr; }
+  .topics { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
-  /* header becomes two calm rows */
-  .header-inner { flex-wrap: wrap; height: auto; padding-block: 0.9rem; row-gap: 0.35rem; }
-  .site-nav { order: 3; flex-basis: 100%; gap: 1.5rem; }
-  .site-nav a { padding: 0.6rem 0.25rem; }
+  /* header is already two rows from the 900px rule; tighten the nav */
+  .site-nav { gap: 1rem 1.25rem; }
   .xp > li { grid-template-columns: 1fr; gap: 0.4rem; padding-left: 1.75rem; }
   .metric-row { gap: 2rem; }
   .contact-rows { gap: 1.25rem; }
+  .booking-facts { flex-direction: column; gap: 0.6rem; }
 }
 
 /* ---------- reduced motion ---------- */
