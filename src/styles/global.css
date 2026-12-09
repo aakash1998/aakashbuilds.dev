@@ -195,19 +195,23 @@ a { color: inherit; }
 .testimonial { border-top: 2px solid var(--ink); padding-top: 1.75rem; }
 .testimonial blockquote p { font-size: 1.125rem; line-height: 1.7; max-width: 34rem; }
 .testimonial blockquote p + p { margin-top: 1.1rem; }
-.testimonial details { margin-top: 1.1rem; }
-.testimonial details p { font-size: 1.125rem; }
-.testimonial summary {
-  cursor: pointer; color: var(--accent); font-weight: 500; font-size: 0.95rem;
-  display: inline-block;
+.testimonial-more { margin-top: 1.1rem; }
+.testimonial-more[hidden] { display: none; }
+.testimonial-more:not([hidden]) { animation: testimonial-fade 0.25s ease; }
+@keyframes testimonial-fade { from { opacity: 0; } to { opacity: 1; } }
+.testimonial-toggle {
+  cursor: pointer; background: none; border: none; padding: 0;
+  color: var(--accent); font: inherit; font-weight: 500; font-size: 0.95rem;
+  margin-top: 1.1rem; display: inline-block;
 }
-.testimonial summary:hover { text-decoration: underline; }
+.testimonial-toggle:hover { text-decoration: underline; }
 .testimonial figcaption { margin-top: 1.75rem; display: flex; flex-direction: column; gap: 0.2rem; }
-.testimonial figcaption a {
+.testimonial figcaption .testimonial-name {
   font-family: var(--display); font-weight: 600; font-size: 1.0625rem;
   text-decoration: none; letter-spacing: -0.01em; width: fit-content;
+  color: var(--ink);
 }
-.testimonial figcaption a:hover { color: var(--accent); }
+.testimonial figcaption a.testimonial-name:hover { color: var(--accent); }
 .testimonial figcaption span { font-family: var(--mono); font-size: 0.78rem; color: var(--secondary); }
 
 /* ---------- let's chat ---------- */
@@ -274,5 +278,5 @@ a { color: inherit; }
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
