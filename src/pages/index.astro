@@ -268,22 +268,19 @@ const personJsonLd = {
                   interview preparation and understanding how to position my professional experience
                   effectively.
                 </p>
-                <button type="button" class="testimonial-toggle" aria-expanded="false" aria-controls="testimonial-savan-more">Read more</button>
-                <div class="testimonial-more" id="testimonial-savan-more" hidden>
-                  <p>
-                    Aakash shared valuable knowledge about interview preparation, career growth, and
-                    approaching the job search process more strategically.
-                  </p>
-                  <p>
-                    His practical advice helped me gain a clearer perspective on how to prepare for
-                    interviews, present my skills confidently, and improve my approach moving
-                    forward.
-                  </p>
-                  <p>
-                    What I appreciated most was his willingness to share his industry experience
-                    and provide genuine guidance.
-                  </p>
-                </div>
+                <p>
+                  Aakash shared valuable knowledge about interview preparation, career growth, and
+                  approaching the job search process more strategically.
+                </p>
+                <p>
+                  His practical advice helped me gain a clearer perspective on how to prepare for
+                  interviews, present my skills confidently, and improve my approach moving
+                  forward.
+                </p>
+                <p>
+                  What I appreciated most was his willingness to share his industry experience
+                  and provide genuine guidance.
+                </p>
               </blockquote>
               <figcaption>
                 <a class="testimonial-name" href="https://www.linkedin.com/in/ACoAADxHotIBnn6IxHhzqge5qr2XJpfejsbwai4" target="_blank" rel="noopener">Savan</a>
@@ -297,17 +294,14 @@ const personJsonLd = {
                   Aakash lays things out with such clarity and simplicity during mentoring sessions
                   that it feels almost impossible not to accept the feedback and work on it.
                 </p>
-                <button type="button" class="testimonial-toggle" aria-expanded="false" aria-controls="testimonial-om-more">Read more</button>
-                <div class="testimonial-more" id="testimonial-om-more" hidden>
-                  <p>
-                    Talking with him feels like an elder brother guiding you. No judgement or
-                    sugarcoated comments, just straight facts.
-                  </p>
-                  <p>
-                    This made it easier for me to face my shortcomings head on and actually fix
-                    them using some of the frameworks he shares.
-                  </p>
-                </div>
+                <p>
+                  Talking with him feels like an elder brother guiding you. No judgement or
+                  sugarcoated comments, just straight facts.
+                </p>
+                <p>
+                  This made it easier for me to face my shortcomings head on and actually fix
+                  them using some of the frameworks he shares.
+                </p>
               </blockquote>
               <figcaption>
                 <a class="testimonial-name" href="https://www.linkedin.com/in/ACoAADYTU28BKHRreBW12JedjICvQK7PLN9VJW4" target="_blank" rel="noopener">OM</a>
@@ -321,31 +315,28 @@ const personJsonLd = {
                   I had a few conversations with Aakash about my career growth and navigating
                   opportunities in the data engineering space.
                 </p>
-                <button type="button" class="testimonial-toggle" aria-expanded="false" aria-controls="testimonial-ronak-more">Read more</button>
-                <div class="testimonial-more" id="testimonial-ronak-more" hidden>
-                  <p>
-                    What I really appreciated was how he simplified things that initially seemed
-                    complicated and turned them into practical, actionable steps.
-                  </p>
-                  <p>
-                    We discussed improving technical skills, building hands-on projects, preparing
-                    for interviews, and positioning my experience more effectively.
-                  </p>
-                  <p>
-                    He doesn't just give generic advice. He takes the time to understand your
-                    situation, identifies areas where you can improve, and helps you figure out
-                    what to focus on next.
-                  </p>
-                  <p>
-                    I especially appreciate his honest and straightforward approach. He shares his
-                    own experiences, gives practical suggestions, and makes it easier to take
-                    action rather than feel overwhelmed by everything.
-                  </p>
-                  <p>
-                    I'd definitely recommend speaking with Aakash if you're looking for practical
-                    guidance and direction in your data engineering career.
-                  </p>
-                </div>
+                <p>
+                  What I really appreciated was how he simplified things that initially seemed
+                  complicated and turned them into practical, actionable steps.
+                </p>
+                <p>
+                  We discussed improving technical skills, building hands-on projects, preparing
+                  for interviews, and positioning my experience more effectively.
+                </p>
+                <p>
+                  He doesn't just give generic advice. He takes the time to understand your
+                  situation, identifies areas where you can improve, and helps you figure out
+                  what to focus on next.
+                </p>
+                <p>
+                  I especially appreciate his honest and straightforward approach. He shares his
+                  own experiences, gives practical suggestions, and makes it easier to take
+                  action rather than feel overwhelmed by everything.
+                </p>
+                <p>
+                  I'd definitely recommend speaking with Aakash if you're looking for practical
+                  guidance and direction in your data engineering career.
+                </p>
               </blockquote>
               <figcaption>
                 <span class="testimonial-name">Ronak</span>
@@ -383,23 +374,5 @@ const personJsonLd = {
     </main>
 
     <Footer />
-    <script>
-      (function () {
-        document.querySelectorAll('.testimonial-toggle').forEach(function (button) {
-          button.addEventListener('click', function () {
-            var target = document.getElementById(button.getAttribute('aria-controls'));
-            if (!target) return;
-            var expanded = button.getAttribute('aria-expanded') === 'true';
-            button.setAttribute('aria-expanded', String(!expanded));
-            button.textContent = expanded ? 'Read more' : 'Read less';
-            if (expanded) {
-              target.setAttribute('hidden', '');
-            } else {
-              target.removeAttribute('hidden');
-            }
-          });
-        });
-      })();
-    </script>
   </body>
 </html>
