@@ -2,9 +2,7 @@
 import Head from '../components/Head.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import FlowDiagram from '../components/FlowDiagram.astro';
-import VoiceTimeline from '../components/VoiceTimeline.astro';
-import { LINKS, notes, heroFlow, platformFlow, ragFlow, outbound } from '../data/site';
+import { LINKS, outbound } from '../data/site';
 import '../styles/global.css';
 
 const personJsonLd = {
@@ -13,7 +11,7 @@ const personJsonLd = {
   name: 'Aakash Patel',
   jobTitle: 'Senior Data Engineer',
   description:
-    'Senior Data Engineer based in Calgary, Canada. Building reliable data systems, sharing technical knowledge and helping professionals navigate their careers.',
+    'From a $15/hour call centre job to Senior Data Engineer. Aakash Patel shares practical career guidance for data engineers — job search, interviews, and growth.',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Calgary',
@@ -21,50 +19,13 @@ const personJsonLd = {
   },
   sameAs: [LINKS.linkedin, LINKS.github],
 };
-
-const voiceSteps = [
-  { title: 'User speaks', sub: '0 ms' },
-  { title: 'speech recognition' },
-  { title: 'partial transcript' },
-  { title: 'LLM inference' },
-  { title: 'first tokens' },
-  { title: 'speech synthesis' },
-  { title: 'audio response' },
-];
-
-const topics = [
-  {
-    title: 'Breaking into Data & Tech',
-    desc: 'Exploring career paths, identifying relevant skills and understanding where to start.',
-  },
-  {
-    title: 'Career Transitions',
-    desc: 'Navigating career changes, identifying transferable skills and figuring out your next professional move.',
-  },
-  {
-    title: 'Networking & Job Search',
-    desc: 'Building meaningful professional relationships, improving outreach and exploring different job search strategies.',
-  },
-  {
-    title: 'Technical & Professional Growth',
-    desc: 'Identifying skill gaps, building practical projects and developing confidence in your abilities.',
-  },
-  {
-    title: 'Interview Preparation',
-    desc: 'Sharing experiences and perspectives on technical interviews, communicating your experience and presenting yourself effectively.',
-  },
-  {
-    title: 'General Career Conversations',
-    desc: 'Sometimes, having a conversation with someone who has been through similar experiences can help bring clarity.',
-  },
-];
 ---
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <Head
       title="Aakash Patel | Senior Data Engineer & Career Mentor"
-      description="Senior Data Engineer based in Calgary, Canada. Building reliable data systems, sharing technical knowledge and helping professionals navigate their careers. Let's connect."
+      description="From a $15/hour call centre job to Senior Data Engineer. Aakash Patel shares practical career guidance for data engineers — job search, interviews, and growth."
       path="/"
     />
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
@@ -74,219 +35,311 @@ const topics = [
     <Header />
 
     <main id="main">
-      <!-- ============ HERO ============ -->
+      <!-- ============ 01 · HERO ============ -->
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="hero-meta">Senior Data Engineer · Career Mentor</p>
-            <h1 id="hero-title"><span class="hero-line">Building better data systems.</span> <span class="hero-line">Helping people build better careers.</span></h1>
-            <p class="hero-sub">I'm a Senior Data Engineer passionate about solving complex problems through data and technology. Beyond engineering, I enjoy sharing what I've learned, connecting with people and helping professionals navigate their careers with greater clarity and confidence.</p>
-            <p class="hero-career">Cuesta Partners · previously Citi and Avenue Living</p>
-            <div class="hero-cta">
-              <a class="btn-primary" href={outbound(LINKS.calendly)} target="_blank" rel="noopener">Let's Connect <span aria-hidden="true">↗</span></a>
-              <a class="btn-secondary" href="#work">Explore My Work <span class="arr" aria-hidden="true">↓</span></a>
-            </div>
-          </div>
-          <div class="hero-visual">
-            <FlowDiagram items={heroFlow} label="How I think about a data system" compact />
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ BUILD. SHARE. GROW. ============ -->
-      <section class="section pillars-section" id="pillars" aria-labelledby="pillars-title">
         <div class="wrap">
-          <h2 class="section-title" id="pillars-title">Build. Share. Grow.</h2>
-          <div class="pillars">
-            <article class="pillar">
-              <svg class="pillar-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 8l-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /><path d="m3 18 9 5 9-5" /></svg>
-              <h3>Build</h3>
-              <p>Designing reliable data platforms, scalable pipelines and intelligent systems that solve real-world business problems.</p>
-            </article>
-            <article class="pillar">
-              <svg class="pillar-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.7 6.8-4" /><path d="m8.6 13.3 6.8 4" /></svg>
-              <h3>Share</h3>
-              <p>Sharing practical knowledge, technical insights and lessons learned throughout my professional journey.</p>
-            </article>
-            <article class="pillar">
-              <svg class="pillar-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></svg>
-              <h3>Grow</h3>
-              <p>Helping students, aspiring data professionals and experienced professionals navigate career challenges, build confidence and make informed decisions.</p>
-            </article>
+          <h1 id="hero-title">
+            From a <em>$15/hour</em> call centre job to a <em>Senior Data Engineer</em>.
+          </h1>
+          <p class="hero-sub">If I can do it, you can too.</p>
+          <p class="hero-lede">
+            A few years ago, I was working in a call centre, trying to figure out how to break
+            into tech. After 750+ job applications, countless hours of learning, building projects,
+            and networking, I finally made it into Data Engineering.
+          </p>
+          <p class="hero-lede">
+            Today, I'm a Senior Data Engineer working remotely, building data solutions and helping
+            other professionals navigate their own career journeys.
+          </p>
+          <ul class="hero-facts" aria-label="At a glance">
+            <li>Senior Data Engineer</li>
+            <li>Calgary, Canada</li>
+            <li>Remote</li>
+            <li>4+ years in Data Engineering</li>
+          </ul>
+          <div class="hero-cta">
+            <a class="btn-primary" href="#my-story">My Story <span class="arr" aria-hidden="true">↓</span></a>
+            <a class="btn-secondary" href="#lets-chat">Let's Connect <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
 
-      <!-- ============ PROJECT 01 (light) ============ -->
-      <section class="showcase" id="work" aria-labelledby="p01-title">
-        <div class="wrap showcase-grid">
-          <div class="showcase-copy">
-            <p class="kicker"><span class="n">01</span> · Data Platform</p>
-            <h3 id="p01-title">35% faster pipelines. ~20% lower compute cost.</h3>
-            <p class="showcase-desc">Redesigned orchestration and compute across Microsoft Fabric and Databricks for a production data platform serving finance and operational workloads.</p>
-            <div class="metric-row">
-              <div><p class="metric-num">35%</p><p class="metric-label">faster execution</p></div>
-              <div><p class="metric-num">~20%</p><p class="metric-label">lower compute cost</p></div>
-              <div><p class="metric-num">50+</p><p class="metric-label">stakeholders</p></div>
-            </div>
-            <a class="tlink" href="/work/data-platform">View case study <span class="arr" aria-hidden="true">→</span></a>
-          </div>
-          <div class="showcase-visual">
-            <FlowDiagram items={platformFlow} label="Data platform — simplified architecture" />
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ PROJECT 02 (dark) ============ -->
-      <section class="showcase showcase--dark showcase--flip" aria-labelledby="p02-title">
-        <div class="wrap showcase-grid">
-          <div class="showcase-copy">
-            <p class="kicker"><span class="n">02</span> · Production AI</p>
-            <h3 id="p02-title">AI answers are easy. Trust is the engineering problem.</h3>
-            <p class="showcase-desc">An enterprise assistant answering tax and HR questions from internal documents. Retrieval quality, re-ranking, grounding and evaluation mattered more than the chat interface.</p>
-            <a class="tlink" href="/work/enterprise-ai">View case study <span class="arr" aria-hidden="true">→</span></a>
-          </div>
-          <div class="showcase-visual">
-            <FlowDiagram items={ragFlow} label="RAG pipeline — retrieval before generation" dark />
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ PROJECT 03 (light, timeline) ============ -->
-      <section class="showcase showcase--timeline" aria-labelledby="p03-title">
-        <div class="wrap showcase-grid">
-          <div class="showcase-copy">
-            <p class="kicker"><span class="n">03</span> · Real-time AI</p>
-            <h3 id="p03-title">In voice systems, latency is product quality.</h3>
-            <p class="showcase-desc">Speech recognition, inference and synthesis were orchestrated asynchronously because every unnecessary pause makes the product feel broken.</p>
-            <a class="tlink" href="/work/voice-ai">View case study <span class="arr" aria-hidden="true">→</span></a>
-          </div>
-          <div class="showcase-visual">
-            <VoiceTimeline steps={voiceSteps} label="Voice pipeline — stages overlap instead of waiting" />
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ EXPERIENCE ============ -->
-      <section class="section" id="experience" aria-labelledby="xp-title">
+      <!-- ============ 02 · MY JOURNEY ============ -->
+      <section class="section" id="my-story" aria-labelledby="journey-title">
         <div class="wrap">
-          <h2 class="section-title" id="xp-title">Experience</h2>
-          <ol class="xp">
+          <p class="kicker"><span class="n">01</span> · My Story</p>
+          <h2 class="section-title" id="journey-title">It wasn't an overnight success.</h2>
+          <p class="section-sub">Here's how things changed over the years.</p>
+
+          <ol class="journey">
             <li>
-              <span class="xp-date">2026 — now</span>
-              <div>
-                <p class="xp-co">Cuesta Partners</p>
-                <p class="xp-role">Senior Data Engineer</p>
-                <p class="xp-scope">Data platforms and engineering systems across consulting engagements.</p>
+              <div class="journey-meta">
+                <p class="journey-year">2022</p>
+                <p class="journey-comp">$15/hour</p>
+              </div>
+              <div class="journey-body">
+                <h3>Call Centre</h3>
+                <p>
+                  In 2022, I was working in a call centre, doing a job unrelated to my long-term
+                  career goals.
+                </p>
+                <p>
+                  I was ambitious and wanted to get into technology, but I didn't know exactly how
+                  to make the transition.
+                </p>
+                <p>
+                  I spent my mornings applying for jobs, networking, and learning. In the evenings,
+                  I spent 1–2 hours building Data Engineering projects and improving my technical
+                  skills.
+                </p>
               </div>
             </li>
             <li>
-              <span class="xp-date">2025 — 2026</span>
-              <div>
-                <p class="xp-co">Avenue Living</p>
-                <p class="xp-role">Data Engineer</p>
-                <p class="xp-scope">Fabric, Databricks and production AI for finance and operational data.</p>
+              <div class="journey-meta">
+                <p class="journey-year">2022</p>
+                <p class="journey-comp">Approximately $60,000/year</p>
+              </div>
+              <div class="journey-body">
+                <h3>First Data Engineering Job — Citi</h3>
+                <p>
+                  After 750+ applications, I finally landed my first Data Engineer opportunity.
+                </p>
+                <p>
+                  It wasn't an easy journey. There were rejections, unanswered applications, and
+                  plenty of moments when I questioned whether all the effort was worth it.
+                </p>
+                <p>But that first opportunity changed everything.</p>
               </div>
             </li>
             <li>
-              <span class="xp-date">2022 — 2025</span>
-              <div>
-                <p class="xp-co">Citi</p>
-                <p class="xp-role">Data Engineer</p>
-                <p class="xp-scope">Distributed Azure data pipelines for financial datasets.</p>
+              <div class="journey-meta">
+                <p class="journey-year">2025 — 2026</p>
+                <p class="journey-comp">Approximately $105,000 total compensation</p>
+              </div>
+              <div class="journey-body">
+                <h3>Avenue Living</h3>
+                <p>
+                  I moved into a better opportunity at Avenue Living, continued growing as a Data
+                  Engineer, and gained more experience working on real-world data engineering
+                  problems.
+                </p>
+                <p>This was an important step in my professional growth.</p>
+              </div>
+            </li>
+            <li>
+              <div class="journey-meta">
+                <p class="journey-year">2026 — now</p>
+                <p class="journey-comp">Approximately $160,000 total compensation</p>
+              </div>
+              <div class="journey-body">
+                <h3>Senior Data Engineer — Cuesta Partners</h3>
+                <p>
+                  Today, I'm working as a Senior Data Engineer at Cuesta Partners, remotely from
+                  Calgary.
+                </p>
+                <p>I've grown technically, professionally, and financially.</p>
+                <p>
+                  My work now involves much more than writing code. Understanding business
+                  problems, designing solutions, making engineering decisions, and communicating
+                  with stakeholders are all important parts of my job.
+                </p>
               </div>
             </li>
           </ol>
-          <p class="edu-line"><strong>Education</strong> — MSc Big Data Analytics, Trent University · BE Computer Engineering, GTU</p>
+
+          <blockquote class="journey-close">
+            <p>
+              Looking back, the biggest difference wasn't talent. It was consistency, learning,
+              putting myself out there, and refusing to give up.
+            </p>
+            <p>
+              If you're currently where I was a few years ago, I want you to know that your
+              starting point doesn't determine where you end up.
+            </p>
+          </blockquote>
         </div>
       </section>
 
-      <!-- ============ CAREER & GROWTH ============ -->
-      <section class="section career-section" id="career-growth" aria-labelledby="career-title">
+      <!-- ============ 03 · EXPERTISE ============ -->
+      <section class="section expertise-section" id="expertise" aria-labelledby="expertise-title">
         <div class="wrap">
-          <p class="kicker"><span class="n">Career</span> · Growth</p>
-          <h2 class="section-title section-title--wide" id="career-title">Careers aren't built overnight. But the right conversations can make a difference.</h2>
-          <div class="career-lede">
-            <p>Throughout my career, I've experienced the challenges of navigating the job market, developing technical skills, preparing for interviews and figuring out the next step.</p>
-            <p>I've learned that career growth is about more than technical knowledge. It's also about building meaningful relationships, communicating effectively, staying consistent and being prepared when opportunities arise.</p>
-            <p>I enjoy sharing these experiences with others who are navigating similar challenges.</p>
-          </div>
-          <h3 class="career-topics-title">Things we can talk about</h3>
-          <div class="topics">
-            {topics.map((topic, i) => (
-              <article class="topic">
-                <p class="topic-num">0{i + 1}</p>
-                <h4>{topic.title}</h4>
-                <p>{topic.desc}</p>
-              </article>
-            ))}
-          </div>
-          <div class="booking-panel">
-            <h3>Let's have a conversation.</h3>
-            <p>Whether you're navigating a career transition, exploring opportunities in data and technology, struggling with your job search or simply looking to exchange ideas, I'd be happy to connect.</p>
-            <p>Let's spend 20 minutes talking about your experiences, challenges and what might help you move forward.</p>
-            <ul class="booking-facts">
-              <li>20-minute conversation</li>
-              <li>Completely free</li>
-              <li>Virtual meeting through Google Meet</li>
-              <li>No commitment or obligation</li>
-            </ul>
-            <a class="btn-primary" href={outbound(LINKS.calendly)} target="_blank" rel="noopener">Book a Free Chat <span aria-hidden="true">↗</span></a>
-            <p class="booking-alt">Can't find a time that works for you? Feel free to reach out to me on <a href={outbound(LINKS.linkedin)} target="_blank" rel="noopener">LinkedIn</a>, and we can figure something out.</p>
-          </div>
-        </div>
-      </section>
+          <p class="kicker"><span class="n">02</span> · Expertise</p>
+          <h2 class="section-title" id="expertise-title">Here's where my experience lies.</h2>
 
-      <!-- ============ ABOUT ============ -->
-      <section class="section" id="about" aria-labelledby="about-title">
-        <div class="wrap about-grid">
-          <div class="about-copy">
-            <h2 class="section-title" id="about-title">About</h2>
-            <p>I care about the parts of engineering that only become visible once people depend on a system: reconciliation, failure recovery, schema changes, observability, latency and cost. I work across data platforms and production AI, with an emphasis on systems that remain understandable and reliable after they ship.</p>
-            <p>My professional journey has taught me that growth rarely follows a straight line. It comes from curiosity, experimentation, meaningful conversations, failures and a willingness to keep learning.</p>
-            <p>Beyond my day-to-day engineering work, I enjoy exploring technology, sharing my experiences and connecting with people who are working toward their own professional goals. I believe knowledge becomes more valuable when it is shared, and even a small conversation can sometimes make a meaningful difference in someone's journey.</p>
-            <p>That is what Aakash Builds is about: building technology, sharing knowledge and growing together.</p>
-            <p class="about-personal">Based in Calgary. Currently at Cuesta Partners; previously Citi and Avenue Living.</p>
-          </div>
-        </div>
-      </section>
+          <div class="expertise">
+            <article class="expertise-row">
+              <p class="expertise-num">01</p>
+              <div class="expertise-main">
+                <h3>Data Engineering</h3>
+                <p>
+                  Building reliable and scalable data solutions using modern data engineering
+                  technologies.
+                </p>
+              </div>
+              <ul class="expertise-topics">
+                <li>Python</li>
+                <li>SQL</li>
+                <li>Databricks</li>
+                <li>Azure</li>
+                <li>Data pipelines</li>
+                <li>ETL/ELT</li>
+                <li>Data modelling</li>
+                <li>Cloud data platforms</li>
+              </ul>
+            </article>
 
-      <!-- ============ INSIGHTS ============ -->
-      <section class="section notes-section" id="notes" aria-labelledby="notes-title">
-        <div class="wrap">
-          <h2 class="section-title" id="notes-title">Insights</h2>
-          <p class="notes-intro">Short notes on data engineering, AI and career growth. New ones land on LinkedIn first.</p>
-          <div>
-            {notes.slice(0, 3).map((note) => (
-              <a class="note-row" href={outbound(note.url)} target="_blank" rel="noopener">
-                <span class="note-num">{note.index}</span>
-                <span>
-                  <span class="note-title">{note.title}</span>
-                  <span class="note-meta" style="display:block;margin-top:0.5rem">{note.category} · {note.date}</span>
-                </span>
-                <span class="note-arrow" aria-hidden="true">↗</span>
-              </a>
-            ))}
+            <article class="expertise-row">
+              <p class="expertise-num">02</p>
+              <div class="expertise-main">
+                <h3>Data Architecture &amp; Engineering Design</h3>
+                <p>
+                  Understanding business requirements, designing data solutions, building scalable
+                  architectures, and making sound engineering decisions.
+                </p>
+              </div>
+              <ul class="expertise-topics">
+                <li>Data architecture</li>
+                <li>System design</li>
+                <li>Data modelling</li>
+                <li>Pipeline design</li>
+                <li>Data quality</li>
+                <li>Performance optimization</li>
+              </ul>
+            </article>
+
+            <article class="expertise-row">
+              <p class="expertise-num">03</p>
+              <div class="expertise-main">
+                <h3>Career Growth &amp; Job Search</h3>
+                <p>
+                  Practical guidance for Data Engineers who want to grow professionally, position
+                  themselves better, and navigate the job market.
+                </p>
+              </div>
+              <ul class="expertise-topics">
+                <li>Job search strategy</li>
+                <li>Resume and LinkedIn positioning</li>
+                <li>Networking</li>
+                <li>Career transitions</li>
+                <li>Professional visibility</li>
+                <li>Building a stronger technical profile</li>
+              </ul>
+            </article>
+
+            <article class="expertise-row">
+              <p class="expertise-num">04</p>
+              <div class="expertise-main">
+                <h3>Technical Interview Preparation</h3>
+                <p>
+                  Helping Data Engineers become better at communicating their experience and
+                  preparing for technical interviews.
+                </p>
+              </div>
+              <ul class="expertise-topics">
+                <li>SQL and Python interviews</li>
+                <li>Data Engineering concepts</li>
+                <li>Project explanations</li>
+                <li>Scenario-based interviews</li>
+                <li>System design</li>
+                <li>Behavioral interviews</li>
+                <li>Communicating technical decisions</li>
+              </ul>
+            </article>
           </div>
-          <p class="notes-more">
-            <a class="tlink" href="/notes">View all insights <span class="arr" aria-hidden="true">→</span></a>
-            <a class="tlink notes-follow" href={outbound(LINKS.linkedin)} target="_blank" rel="noopener">Follow on LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+
+          <p class="selected-work">
+            <a class="tlink" href={LINKS.github} target="_blank" rel="noopener">Selected work on GitHub <span class="arr" aria-hidden="true">↗</span></a>
           </p>
         </div>
       </section>
 
-      <!-- ============ CONTACT (dark) ============ -->
-      <section class="section contact--dark" aria-labelledby="contact-title">
+      <!-- ============ 04 · TESTIMONIALS ============ -->
+      <section class="section" id="testimonials" aria-labelledby="testimonials-title">
         <div class="wrap">
-          <h2 class="contact-title" id="contact-title">Good things often start with a conversation.</h2>
-          <p class="contact-sub">Whether it's about technology, career growth, collaboration or exchanging ideas, feel free to reach out.</p>
-          <p><a class="tlink contact-email" href={'mailto:' + LINKS.email}>{LINKS.email} <span class="arr" aria-hidden="true">↗</span></a></p>
-          <div class="contact-rows">
-            <a class="tlink" href={outbound(LINKS.linkedin)} target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="tlink" href={LINKS.github} target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a>
-            <a class="tlink" href={outbound(LINKS.calendly)} target="_blank" rel="noopener">Book a Free Chat <span class="arr" aria-hidden="true">↗</span></a>
-            <span>Calgary, Canada</span>
+          <p class="kicker"><span class="n">03</span> · Testimonials</p>
+          <h2 class="section-title" id="testimonials-title">Don't just take my word for it.</h2>
+          <p class="section-sub">Some feedback from people I've had the opportunity to guide and work with.</p>
+
+          <div class="testimonials">
+            <figure class="testimonial">
+              <blockquote>
+                <p>
+                  I was facing challenges in navigating the Canadian job market, particularly with
+                  interview preparation and understanding how to position my professional experience
+                  effectively.
+                </p>
+                <p>
+                  Aakash shared valuable knowledge about interview preparation, career growth, and
+                  approaching the job search process more strategically.
+                </p>
+                <details>
+                  <summary>Read more</summary>
+                  <p>
+                    His practical advice helped me gain a clearer perspective on how to prepare for
+                    interviews, present my skills confidently, and improve my approach moving
+                    forward.
+                  </p>
+                  <p>
+                    What I appreciated most was his willingness to share his industry experience
+                    and provide genuine guidance.
+                  </p>
+                </details>
+              </blockquote>
+              <figcaption>
+                <a href="https://www.linkedin.com/in/ACoAADxHotIBnn6IxHhzqge5qr2XJpfejsbwai4" target="_blank" rel="noopener">Savan Patel</a>
+                <span>Career guidance and navigating the Canadian job market</span>
+              </figcaption>
+            </figure>
+
+            <figure class="testimonial">
+              <blockquote>
+                <p>
+                  Aakash lays things out with such clarity and simplicity during mentoring sessions
+                  that it feels almost impossible not to accept the feedback and work on it.
+                </p>
+                <details>
+                  <summary>Read more</summary>
+                  <p>
+                    Talking with him feels like an elder brother guiding you. No judgement or
+                    sugarcoated comments, just straight facts.
+                  </p>
+                  <p>
+                    This made it easier for me to face my shortcomings head on and actually fix
+                    them using some of the frameworks he shares.
+                  </p>
+                </details>
+              </blockquote>
+              <figcaption>
+                <a href="https://www.linkedin.com/in/ACoAADYTU28BKHRreBW12JedjICvQK7PLN9VJW4" target="_blank" rel="noopener">OM M Patel</a>
+                <span>Career mentoring</span>
+              </figcaption>
+            </figure>
           </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 · LET'S CHAT ============ -->
+      <section class="section chat-section" id="lets-chat" aria-labelledby="chat-title">
+        <div class="wrap">
+          <p class="kicker"><span class="n">04</span> · Let's Chat</p>
+          <h2 class="section-title" id="chat-title">Let's talk.</h2>
+          <p class="chat-sub">Sometimes, one conversation can change your direction.</p>
+          <p class="chat-lede">
+            Whether you're a Data Engineer figuring out your next career move, preparing for
+            interviews, trying to improve your technical skills, or simply looking for some
+            perspective, I'd be happy to connect.
+          </p>
+          <p class="chat-lede">
+            I've been through the process myself, and I know how confusing it can be.
+          </p>
+          <p class="chat-cta">
+            <a class="btn-primary" href={outbound(LINKS.calendly)} target="_blank" rel="noopener">Let's Connect <span aria-hidden="true">↗</span></a>
+          </p>
+          <ul class="chat-links">
+            <li><a class="tlink" href={outbound(LINKS.linkedin)} target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a class="tlink" href={LINKS.github} target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a></li>
+            <li><a class="tlink" href={'mailto:' + LINKS.email}>{LINKS.email} <span class="arr" aria-hidden="true">↗</span></a></li>
+          </ul>
         </div>
       </section>
     </main>
