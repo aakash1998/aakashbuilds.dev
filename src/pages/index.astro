@@ -40,48 +40,42 @@ const personJsonLd = {
         <div class="wrap hero-inner">
           <div class="intro">
             <p class="byline">Senior Data Engineer · Calgary</p>
-            <h1 id="hero-title">Find your next step in data engineering.</h1>
+            <h1 id="hero-title">Hey, I’m Aakash.</h1>
           </div>
           <img class="portrait" src="/images/aakash-patel.webp" alt="Aakash Patel"
             width="1254" height="1254" fetchpriority="high" />
           <div class="intro-note">
-            <p>I’m Aakash. I help you figure out why applications go quiet, explain your projects in interviews, and build a plan for your next role.</p>
-            <a class="booking-link" href={outbound(LINKS.booking)}>Book a strategy call <span class="diagonal" aria-hidden="true">→</span></a>
+            <p>I build data platforms in Calgary. A few years ago, I was working nights at a gas station and finishing university assignments between shifts.</p>
           </div>
         </div>
       </section>
 
-      <div class="wrap">
-        <section class="offers" id="expertise" aria-labelledby="offer-title">
-          <h2 class="ruled" id="offer-title">What we can work on</h2>
-          <div class="columns">
-            <article><h3>Get more interviews</h3><p>We’ll look at the roles you want and make your strongest experience easier to spot on your resume and LinkedIn.</p></article>
-            <article><h3>Tell your project story</h3><p>Practise walking an interviewer through what you built, why you built it that way, and what changed because of it.</p></article>
-            <article><h3>Plan your next 90 days</h3><p>Pick the skills, projects, and job-search steps worth your time. Leave knowing what to do first.</p></article>
-          </div>
-        </section>
-        <section id="my-story" class="story" aria-labelledby="story-title">
-          <h2 class="ruled" id="story-title">How I got here</h2>
-          <div class="chapters">
-            <article>
-              <img src="/images/story-brampton.webp" alt="" loading="lazy" width="480" height="380" />
-              <h3>February 2021 · Brampton</h3>
-              <p>I landed in Canada in February 2021, in the middle of COVID. I had university classes to keep up with, and finding part-time work was tough. My first job was at a cookie factory in Brampton. When my shift ended, I’d go home and finish my assignments.</p>
-            </article>
-            <article>
-              <img src="/images/story-night-shift.webp" alt="" loading="lazy" width="480" height="380" />
-              <h3>Nights at Shell</h3>
-              <p>My next job was at a Shell gas station. The base pay was $14.25 an hour. Nights paid 75 cents more an hour, so those were the shifts I took. In my last semester, I started working at a call centre. I was still trying to find my way into data engineering.</p>
-            </article>
-            <article>
-              <img src="/images/story-data-career.webp" alt="" loading="lazy" width="480" height="380" />
-              <h3>My first data role</h3>
-              <p>While working at the call centre, I spent an hour or two in the evenings building projects. After months of applications, I landed my first data engineering role at Citi. My second was at Avenue Living. Today, in my third role, I’m a Senior Data Engineer in Calgary.</p>
-            </article>
-          </div>
-          <p class="bridge">I started helping people in the evenings and on weekends.</p>
-        </section>
-      </div>
+      <section class="wrap memoir" id="my-story" aria-labelledby="story-title">
+        <h2 class="ruled" id="story-title">My story</h2>
+        <div class="route">
+          <figure class="stop"><i class="sketch airport" aria-hidden="true"></i><figcaption><small>February 2021 · YYZ, Toronto</small>I landed in Canada at 22. University was starting, the pandemic was still going, and I was looking for anyone hiring part-time.</figcaption></figure>
+          <figure class="stop"><i class="sketch cookies" aria-hidden="true"></i><figcaption>My first job was at a cookie factory in Brampton. After my shift, I’d head home, open my laptop, and finish my assignments.</figcaption></figure>
+          <figure class="stop"><i class="sketch pump" aria-hidden="true"></i><figcaption>At Shell, the base pay was $14.25 an hour. Nights paid an extra 75 cents. That’s why I took the night shifts.</figcaption></figure>
+        </div>
+        <p class="album-intro">I wore a lot of different uniforms during those years.</p>
+        <div class="album">
+          {[
+            ['bags', 'Working at a bag factory'],
+            ['wash', 'Washing cars'],
+            ['bike', 'Uber Eats in downtown Toronto'],
+            ['van', 'Delivering Amazon packages'],
+            ['phones', 'Selling phone plans at Freedom Mobile'],
+            ['shop', 'Working in a convenience store']
+          ].map(([art, caption]) => <figure><i class={'sketch ' + art} aria-hidden="true"></i><figcaption>{caption}</figcaption></figure>)}
+        </div>
+        <figure class="stop centre"><img src="/images/story-data-career.webp" alt="" loading="lazy" width="480" height="380"/><figcaption>In my final semester, I got a call centre job paying $15 an hour. After work, I’d spend an hour or two on a data project. I kept learning and reaching out to people on LinkedIn, even when my applications went quiet.</figcaption></figure>
+        <div class="career">
+          <p><strong>Citi</strong>After months of applications, I got my first data engineering role. I was earning $60,000 a year and finally getting to use the skills I’d been practising after work.</p>
+          <p><strong>Avenue Living</strong>In my second role, I worked on the pipelines behind business reporting. Now there were people relying on the numbers that came out of what I built.</p>
+          <p><strong>Cuesta Partners</strong>Today I work remotely from Calgary as a Senior Data Engineer. Part of my job is sitting down with people, understanding the problem, and explaining why I’d build something a particular way.</p>
+        </div>
+        <p class="bridge">In the evenings and on weekends, I started helping other people talk through their projects and prepare for interviews.</p>
+      </section>
       <Testimonials />
       <section id="book" class="closing" aria-labelledby="booking-title">
         <div class="wrap closing-inner">

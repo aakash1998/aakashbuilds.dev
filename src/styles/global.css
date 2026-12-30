@@ -148,3 +148,29 @@ summary { cursor: pointer; width: fit-content; padding-block: .55rem; }
   .review { width: min(78vw, 390px); }
   .closing-inner { gap: .8rem; }
 }
+
+.memoir { padding-top: clamp(2rem, 5vw, 4rem); }
+.route, .career, .album { width: min(100%, 900px); margin-inline: auto; }
+.route { margin-top: 1.8rem; border-left: 1px solid #bed1e2; }
+.stop { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: clamp(1rem, 4vw, 3rem); align-items: center; padding: 1rem clamp(1rem, 4vw, 3rem); position: relative; }
+.route .stop::before { content: ''; position: absolute; left: -5px; top: 50%; width: 8px; height: 8px; border: 1px solid #7298b9; border-radius: 50%; background: white; }
+.sketch { display: block; width: min(100%, 172px); aspect-ratio: 1; margin-inline: auto; background: url('/images/canada-sketches.webp') 0 0 / 300% 300% no-repeat; }
+.cookies { background-position: 50% 0; } .pump { background-position: 100% 0; }
+.wash { background-position: 0 50%; } .bike { background-position: 50% 50%; } .van { background-position: 100% 50%; }
+.phones { background-position: 0 100%; } .shop { background-position: 50% 100%; } .bags { background-position: 100% 100%; }
+.stop figcaption { color: var(--ink); font-size: clamp(1rem, 1.6vw, 1.25rem); max-width: 43ch; }
+.stop small { display: block; font-size: .84rem; color: var(--blue); margin-bottom: .5rem; }
+.album-intro { margin: 2.5rem auto 1.5rem; text-align: center; font: italic clamp(1.4rem, 3vw, 2rem)/1.3 var(--serif); }
+.album { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem 1rem; text-align: center; }
+.album figcaption { color: var(--ink); }
+.centre { max-width: 900px; margin: 2rem auto; }
+.centre img { width: 100%; height: 150px; object-fit: contain; }
+.career { border-top: 1px solid var(--line); }
+.career p { display: grid; grid-template-columns: 30% 1fr; gap: 1.5rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+.career strong { font: 500 clamp(1.4rem, 2.5vw, 2rem)/1.15 var(--serif); }
+@media(max-width:700px) {
+  .masthead nav a:not(.work-link) { display: inline; font-size: .85rem; }
+  .stop { grid-template-columns: 30% 1fr; padding: .85rem .2rem .85rem .9rem; }
+  .album { grid-template-columns: repeat(2,1fr); }
+  .career p { grid-template-columns: 1fr; gap: .5rem; }
+}
