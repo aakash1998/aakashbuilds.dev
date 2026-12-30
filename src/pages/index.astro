@@ -1,6 +1,7 @@
 ---
 import Head from '../components/Head.astro';
 import Header from '../components/Header.astro';
+import Testimonials from '../components/Testimonials.astro';
 import Footer from '../components/Footer.astro';
 import { LINKS, outbound } from '../data/site';
 import '../styles/global.css';
@@ -39,171 +40,58 @@ const personJsonLd = {
         <div class="wrap hero-inner">
           <div class="intro">
             <p class="byline">Senior Data Engineer · Calgary</p>
-            <h1 id="hero-title">From the call centre to data engineering.</h1>
+            <h1 id="hero-title">Find your next step in data engineering.</h1>
           </div>
           <img class="portrait" src="/images/aakash-patel.webp" alt="Aakash Patel"
             width="1254" height="1254" fetchpriority="high" />
           <div class="intro-note">
-            <p>I’m Aakash. I build data platforms and help engineers tell the story behind their work.</p>
-            <a href="#my-story">Read my story <span aria-hidden="true">→</span></a>
+            <p>I’m Aakash. I help you figure out why applications go quiet, explain your projects in interviews, and build a plan for your next role.</p>
+            <a class="booking-link" href={outbound(LINKS.booking)}>Book a strategy call <span class="diagonal" aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
 
       <div class="wrap">
-        <section class="project" id="expertise" aria-labelledby="project-title">
-          <svg class="flow" aria-hidden="true" viewBox="0 0 320 110" fill="none">
-            <defs>
-              <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
-                <path d="M16 0H0V16" stroke="#d0deec" stroke-width=".7" />
-              </pattern>
-            </defs>
-            <rect width="320" height="110" fill="url(#grid)" />
-            {[16, 24, 32, 78, 86, 94].map(y => (
-              <path d={`M0 ${y} H46 C100 ${y} 105 55 165 55 H320`} stroke="#4282ce" stroke-width="1.5" />
-            ))}
-          </svg>
-          <div>
-            <h2 id="project-title">A post-merger data platform</h2>
-            <p>Bringing two retailers’ sales and inventory data into one reporting platform.</p>
-            <a href="https://github.com/aakash1998/post-merger-data-platform">View project <span class="diagonal" aria-hidden="true">→</span></a>
+        <section class="offers" id="expertise" aria-labelledby="offer-title">
+          <h2 class="ruled" id="offer-title">What we can work on</h2>
+          <div class="columns">
+            <article><h3>Get more interviews</h3><p>We’ll look at the roles you want and make your strongest experience easier to spot on your resume and LinkedIn.</p></article>
+            <article><h3>Tell your project story</h3><p>Practise walking an interviewer through what you built, why you built it that way, and what changed because of it.</p></article>
+            <article><h3>Plan your next 90 days</h3><p>Pick the skills, projects, and job-search steps worth your time. Leave knowing what to do first.</p></article>
           </div>
         </section>
-
-        <section class="split" id="book" aria-labelledby="work-title">
-          <h2 id="work-title">Work with me</h2>
-          <div>
-            <h3>Career strategy call</h3>
-            <p>In 40 minutes, we’ll review your resume and projects and build a personalized 90-day plan for the roles you’re targeting.</p>
-            <a href={outbound(LINKS.booking)}>View availability <span class="diagonal" aria-hidden="true">→</span></a>
+        <section id="my-story" class="story" aria-labelledby="story-title">
+          <h2 class="ruled" id="story-title">How I got here</h2>
+          <div class="chapters">
+            <article>
+              <img src="/images/story-brampton.webp" alt="" loading="lazy" width="480" height="380" />
+              <h3>February 2021 · Brampton</h3>
+              <p>I landed in Canada in February 2021, in the middle of COVID. I had university classes to keep up with, and finding part-time work was tough. My first job was at a cookie factory in Brampton. When my shift ended, I’d go home and finish my assignments.</p>
+            </article>
+            <article>
+              <img src="/images/story-night-shift.webp" alt="" loading="lazy" width="480" height="380" />
+              <h3>Nights at Shell</h3>
+              <p>My next job was at a Shell gas station. The base pay was $14.25 an hour. Nights paid 75 cents more an hour, so those were the shifts I took. In my last semester, I started working at a call centre. I was still trying to find my way into data engineering.</p>
+            </article>
+            <article>
+              <img src="/images/story-data-career.webp" alt="" loading="lazy" width="480" height="380" />
+              <h3>My first data role</h3>
+              <p>While working at the call centre, I spent an hour or two in the evenings building projects. After months of applications, I landed my first data engineering role at Citi. My second was at Avenue Living. Today, in my third role, I’m a Senior Data Engineer in Calgary.</p>
+            </article>
           </div>
-        </section>
-
-        <section id="testimonials" class="feedback" aria-label="Client feedback">
-          <figure class="pullquote">
-            <blockquote>“Talking with him feels like an elder brother guiding you.”</blockquote>
-            <figcaption>OM · Career mentoring</figcaption>
-          </figure>
-          <details>
-            <summary>Read more feedback</summary>
-            <div class="testimonials">
-            <figure class="testimonial">
-              <blockquote>
-                <p>
-                  I was facing challenges in navigating the Canadian job market, particularly with
-                  interview preparation and understanding how to position my professional experience
-                  effectively.
-                </p>
-                <p>
-                  Aakash shared valuable knowledge about interview preparation, career growth, and
-                  approaching the job search process more strategically.
-                </p>
-                <p>
-                  His practical advice helped me gain a clearer perspective on how to prepare for
-                  interviews, present my skills confidently, and improve my approach moving
-                  forward.
-                </p>
-                <p>
-                  What I appreciated most was his willingness to share his industry experience
-                  and provide genuine guidance.
-                </p>
-              </blockquote>
-              <figcaption>
-                <a class="testimonial-name" href="https://www.linkedin.com/in/ACoAADxHotIBnn6IxHhzqge5qr2XJpfejsbwai4" target="_blank" rel="noopener">Savan</a>
-                <span>Career guidance and navigating the Canadian job market</span>
-              </figcaption>
-            </figure>
-
-            <figure class="testimonial">
-              <blockquote>
-                <p>
-                  Aakash lays things out with such clarity and simplicity during mentoring sessions
-                  that it feels almost impossible not to accept the feedback and work on it.
-                </p>
-                <p>
-                  Talking with him feels like an elder brother guiding you. No judgement or
-                  sugarcoated comments, just straight facts.
-                </p>
-                <p>
-                  This made it easier for me to face my shortcomings head on and actually fix
-                  them using some of the frameworks he shares.
-                </p>
-              </blockquote>
-              <figcaption>
-                <a class="testimonial-name" href="https://www.linkedin.com/in/ACoAADYTU28BKHRreBW12JedjICvQK7PLN9VJW4" target="_blank" rel="noopener">OM</a>
-                <span>Career mentoring</span>
-              </figcaption>
-            </figure>
-
-            <figure class="testimonial">
-              <blockquote>
-                <p>
-                  I had a few conversations with Aakash about my career growth and navigating
-                  opportunities in the data engineering space.
-                </p>
-                <p>
-                  What I really appreciated was how he simplified things that initially seemed
-                  complicated and turned them into practical, actionable steps.
-                </p>
-                <p>
-                  We discussed improving technical skills, building hands-on projects, preparing
-                  for interviews, and positioning my experience more effectively.
-                </p>
-                <p>
-                  He doesn't just give generic advice. He takes the time to understand your
-                  situation, identifies areas where you can improve, and helps you figure out
-                  what to focus on next.
-                </p>
-                <p>
-                  I especially appreciate his honest and straightforward approach. He shares his
-                  own experiences, gives practical suggestions, and makes it easier to take
-                  action rather than feel overwhelmed by everything.
-                </p>
-                <p>
-                  I'd definitely recommend speaking with Aakash if you're looking for practical
-                  guidance and direction in your data engineering career.
-                </p>
-              </blockquote>
-              <figcaption>
-                <span class="testimonial-name">Ronak</span>
-                <span>Career growth and data engineering</span>
-              </figcaption>
-            </figure>
-
-            <figure class="testimonial">
-              <blockquote>
-                <p>
-                  Before connecting with Aakash, I was solely focused on my target domain and
-                  struggling to get traction and interview calls in my job search.
-                </p>
-                <p>
-                  Aakash gave me clear, actionable feedback on building unique, standout
-                  projects and taking a more strategic approach exploring roles where I was
-                  already getting interview calls first, with a plan to transition into my
-                  target area later.
-                </p>
-                <p>
-                  That guidance gave me much more clarity in my job search, and I'd highly
-                  recommend connecting with him!
-                </p>
-              </blockquote>
-              <figcaption>
-                <span class="testimonial-name">Jeyasooriya</span>
-                <span>Job search strategy and career guidance</span>
-              </figcaption>
-            </figure>
-          </div>
-          </details>
-        </section>
-
-        <section class="split" id="my-story" aria-labelledby="story-title">
-          <h2 id="story-title">My story</h2>
-          <div>
-            <p>In 2022, I worked in a call centre. Most evenings, I spent an hour or two building data engineering projects. I landed my first data engineering role at Citi.</p>
-            <p>Later, at Avenue Living, I worked on the pipelines behind business reporting. Today I’m a Senior Data Engineer in Calgary. A big part of my job is explaining why we chose one design over another. That’s something I practise with the engineers I mentor, too.</p>
-          </div>
+          <p class="bridge">I started helping people in the evenings and on weekends.</p>
         </section>
       </div>
+      <Testimonials />
+      <section id="book" class="closing" aria-labelledby="booking-title">
+        <div class="wrap closing-inner">
+          <h2 id="booking-title">Let’s plan your next move.</h2>
+          <div>
+            <p>If you’re unsure where to focus, bring your resume, projects, and target roles. We’ll spend 40 minutes building a personalized plan for your next 90 days.</p>
+            <a class="booking-link" href={outbound(LINKS.booking)}>Book a strategy call <span class="diagonal" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
     </main>
     <Footer />
   </body>
