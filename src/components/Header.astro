@@ -1,20 +1,10 @@
----
-
-interface Props {
-  base?: string;
-}
-const { base = '' } = Astro.props;
----
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href={base + '#top'} aria-label="Aakash Patel, back to top">Aakash Patel</a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href={base + '#my-story'}>My Story</a>
-      <a href={base + '#expertise'}>Expertise</a>
-      <a href={base + '#testimonials'}>Testimonials</a>
+  <div class="wrap masthead">
+    <a class="wordmark" href="#top">Aakash Patel</a>
+    <nav aria-label="Primary">
+      <a href="#my-story">My story</a>
+      <a href="#expertise">Selected work</a>
+      <a class="work-link" href="#book">Work with me <span class="diagonal" aria-hidden="true">→</span></a>
     </nav>
-    <div class="header-ext">
-      <a class="btn-primary btn-primary--sm" href={base + '#book'}>Book a Call <span aria-hidden="true">↓</span></a>
-    </div>
   </div>
 </header>
