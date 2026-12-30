@@ -1,9 +1,27 @@
+---
+import { LINKS, outbound } from '../data/site';
+---
 <header class="site-header">
   <div class="wrap masthead">
     <a class="wordmark" href="#top">Aakash Patel</a>
     <nav aria-label="Primary">
       <a href="#my-story">My story</a>
       <a href="#testimonials">Kind words</a>
+      <a class="work-link linkedin-link" href={outbound(LINKS.linkedin)}>Connect on LinkedIn</a>
+      <a class="work-link" href={outbound(LINKS.booking)}>Book a call with me</a>
     </nav>
   </div>
 </header>
+
+<style>
+  .masthead .linkedin-link { background: white; color: var(--blue); border: 1px solid var(--blue); }
+  .masthead .linkedin-link:hover { background: #eff7fd; color: var(--blue); }
+  @media (max-width: 900px) {
+    .masthead { flex-wrap: wrap; padding-block: .6rem; gap: .4rem 1rem; }
+    nav { margin-left: auto; flex-wrap: wrap; justify-content: flex-end; gap: .35rem .75rem; }
+  }
+  @media (max-width: 640px) {
+    nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; text-align: center; }
+    .masthead nav .work-link { justify-content: center; font-size: .82rem; padding-inline: .35rem; }
+  }
+</style>
