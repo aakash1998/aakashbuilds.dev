@@ -157,7 +157,7 @@ summary { cursor: pointer; width: fit-content; padding-block: .55rem; }
 .sketch { display: block; width: min(100%, 172px); aspect-ratio: 1; margin-inline: auto; background: url('/images/canada-sketches.webp') 0 0 / 300% 300% no-repeat; }
 .cookies { background-position: 50% 0; } .pump { background-position: 100% 0; }
 .wash { background-position: 0 50%; } .bike { background-position: 50% 50%; } .van { background-position: 100% 50%; }
-.phones { background-position: 0 100%; } .shop { background-position: 50% 100%; } .bags { background-position: 100% 100%; }
+.phones { background-position: 0 100%; } .shop { background-position: 50% 100%; } .restaurant { background: url('/images/restaurant.webp') center / contain no-repeat; }
 .stop figcaption { color: var(--ink); font-size: clamp(1rem, 1.6vw, 1.25rem); max-width: 43ch; }
 .stop small { display: block; font-size: .84rem; color: var(--blue); margin-bottom: .5rem; }
 .album-intro { margin: 2.5rem auto 1.5rem; text-align: center; font: italic clamp(1.4rem, 3vw, 2rem)/1.3 var(--serif); }
@@ -174,3 +174,6 @@ summary { cursor: pointer; width: fit-content; padding-block: .55rem; }
   .album { grid-template-columns: repeat(2,1fr); }
   .career p { grid-template-columns: 1fr; gap: .5rem; }
 }
+
+.story-note { max-width: 62ch; margin: clamp(2rem, 5vw, 4rem) auto; }
+.story-note p + p { margin-top: .8rem; }

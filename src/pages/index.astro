@@ -53,14 +53,14 @@ const personJsonLd = {
       <section class="wrap memoir" id="my-story" aria-labelledby="story-title">
         <h2 class="ruled" id="story-title">My story</h2>
         <div class="route">
-          <figure class="stop"><i class="sketch airport" aria-hidden="true"></i><figcaption><small>February 2021 · YYZ, Toronto</small>I landed in Canada at 22. University was starting, the pandemic was still going, and I was looking for anyone hiring part-time.</figcaption></figure>
-          <figure class="stop"><i class="sketch cookies" aria-hidden="true"></i><figcaption>My first job was at a cookie factory in Brampton. After my shift, I’d head home, open my laptop, and finish my assignments.</figcaption></figure>
-          <figure class="stop"><i class="sketch pump" aria-hidden="true"></i><figcaption>At Shell, the base pay was $14.25 an hour. Nights paid an extra 75 cents. That’s why I took the night shifts.</figcaption></figure>
+          <figure class="stop"><i class="sketch airport" aria-hidden="true"></i><figcaption><small>February 2021 · YYZ, Toronto</small>I landed in Canada at 22. My university classes were already underway. It was the middle of the pandemic, and I was desperate to find even a temporary part-time job.</figcaption></figure>
+          <figure class="stop"><i class="sketch cookies" aria-hidden="true"></i><figcaption>My first job was at a cookie factory in Brampton. After a shift, I’d head home, open my laptop, and work on assignments and side projects I’d found on YouTube. (I lasted three days. That job was tough on my body.)</figcaption></figure>
+          <figure class="stop"><i class="sketch pump" aria-hidden="true"></i><figcaption>A referral helped me get my next job at a Shell gas station. The base pay was $14.25 an hour. Nights paid 75 cents more per hour, so I took the night shifts.</figcaption></figure>
         </div>
-        <p class="album-intro">I wore a lot of different uniforms during those years.</p>
+        <p class="album-intro">Over roughly ten months, I picked up work wherever I could.</p>
         <div class="album">
           {[
-            ['bags', 'Working at a bag factory'],
+            ['restaurant', 'Working in a restaurant'],
             ['wash', 'Washing cars'],
             ['bike', 'Uber Eats in downtown Toronto'],
             ['van', 'Delivering Amazon packages'],
@@ -68,13 +68,20 @@ const personJsonLd = {
             ['shop', 'Working in a convenience store']
           ].map(([art, caption]) => <figure><i class={'sketch ' + art} aria-hidden="true"></i><figcaption>{caption}</figcaption></figure>)}
         </div>
-        <figure class="stop centre"><img src="/images/story-data-career.webp" alt="" loading="lazy" width="480" height="380"/><figcaption>In my final semester, I got a call centre job paying $15 an hour. After work, I’d spend an hour or two on a data project. I kept learning and reaching out to people on LinkedIn, even when my applications went quiet.</figcaption></figure>
-        <div class="career">
-          <p><strong>Citi</strong>After months of applications, I got my first data engineering role. I was earning $60,000 a year and finally getting to use the skills I’d been practising after work.</p>
-          <p><strong>Avenue Living</strong>In my second role, I worked on the pipelines behind business reporting. Now there were people relying on the numbers that came out of what I built.</p>
-          <p><strong>Cuesta Partners</strong>Today I work remotely from Calgary as a Senior Data Engineer. Part of my job is sitting down with people, understanding the problem, and explaining why I’d build something a particular way.</p>
+        <div class="story-note">
+          <p>Working outside in the cold caught up with me. I’d come home exhausted and still want to open my laptop. I’d come to Canada to build a career in data, and I worried about how long it would take if I had no energy left to learn after a shift.</p>
+          <p>I started looking for work I could do from home while I applied for my first full-time role in data.</p>
         </div>
-        <p class="bridge">In the evenings and on weekends, I started helping other people talk through their projects and prepare for interviews.</p>
+        <figure class="stop centre"><img src="/images/story-data-career.webp" alt="" loading="lazy" width="480" height="380"/><figcaption>In my final semester, Concentrix hired me for a work-from-home call centre job at $15 an hour. When I logged off, I could spend an hour or two building projects, connecting with people on LinkedIn, and applying for data roles.</figcaption></figure>
+        <div class="career">
+          <p><strong>Citi</strong><span>It took months of trial and error and 750 applications before I landed my first data engineering role at Citibank in Mississauga. It paid $60,000 a year. I spent about three years there learning the job. Eventually, the work started to feel familiar enough that I could tell my learning had slowed down. I wanted to see what else I could do.</span></p>
+          <p><strong>Avenue Living</strong><span>I moved to Calgary to join Avenue Living, a real estate company. I made some really good friends there and got to try my hand at more than building data pipelines. I helped build AI systems and put them into production. That was exactly the kind of stretch I’d been looking for.</span></p>
+          <p><strong>Cuesta Partners</strong><span>In October 2026, I joined Cuesta Partners as a Senior Data Engineer. These days I work remotely from Calgary. Part of my job is sitting down with people, understanding the problem, and explaining why I’d build something a particular way.</span></p>
+        </div>
+        <div class="story-note">
+          <p>When I started sharing my journey on LinkedIn, people reached out about their own searches. Some were sending out applications and hearing nothing. Others had good projects but got stuck explaining them in interviews. Those conversations started to fill my evenings and weekends.</p>
+          <p>Since then, I’ve helped people rethink which roles to apply for, talk through their work, and figure out their next step in data. Here’s how they describe it.</p>
+        </div>
       </section>
       <Testimonials />
       <section id="book" class="closing" aria-labelledby="booking-title">
